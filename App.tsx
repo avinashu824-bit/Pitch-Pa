@@ -9,8 +9,16 @@ import { generateFeedback, refineIdea, generateGlobalFeedback, generateVisionBoa
 
 const App: React.FC = () => {
   const [state, setState] = useState<AppState>(() => {
-    const savedUserJson = localStorage.getItem('pitchpal_current_session_user');
-    const user = savedUserJson ? JSON.parse(savedUserJson) as User : null;
+    let user: User | null = null;
+    try {
+      const savedUserJson = localStorage.getItem('pitchpal_current_session_user');
+      if (savedUserJson) {
+        user = JSON.parse(savedUserJson) as User;
+      }
+    } catch (e) {
+      console.error("Corrupted user session found, clearing.", e);
+      localStorage.removeItem('pitchpal_current_session_user');
+    }
     
     let pitch = '';
     let persona = PersonaType.HYPE_MAN;
@@ -23,8 +31,16 @@ const App: React.FC = () => {
       if (savedPersona) persona = savedPersona as PersonaType;
       const savedBudget = localStorage.getItem(`pitchpal_budget_${user.email}`);
       if (savedBudget) budgetLevel = savedBudget as BudgetLevel;
-      const savedFeedback = localStorage.getItem(`pitchpal_feedback_${user.email}`);
-      if (savedFeedback) feedback = JSON.parse(savedFeedback);
+      
+      try {
+        const savedFeedback = localStorage.getItem(`pitchpal_feedback_${user.email}`);
+        if (savedFeedback) {
+          feedback = JSON.parse(savedFeedback);
+        }
+      } catch (e) {
+        console.error("Corrupted feedback data found, clearing.", e);
+        localStorage.removeItem(`pitchpal_feedback_${user.email}`);
+      }
     }
 
     return {

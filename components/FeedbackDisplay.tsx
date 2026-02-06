@@ -257,7 +257,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({
                   <a key={gIdx} href={ghost.link.startsWith('http') ? ghost.link : `https://${ghost.link}`} target="_blank" rel="noopener noreferrer" className="p-6 bg-white/5 rounded-3xl border border-white/5 hover:border-white/20 hover:scale-[1.02] transition-all group/ghost">
                     <div className="flex justify-between items-start mb-4">
                       <h4 className="text-lg font-black text-white group-hover/ghost:text-indigo-400 transition-colors">{ghost.name}</h4>
-                      <svg className="w-4 h-4 text-slate-600 group-hover/ghost:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLineCap="round" strokeLineJoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                      <svg className="w-4 h-4 text-slate-600 group-hover/ghost:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                     </div>
                     <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2 opacity-60">Haunting Advantage:</p>
                     <p className="text-slate-300 text-sm leading-relaxed italic">"{ghost.advantage}"</p>
