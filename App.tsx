@@ -209,7 +209,7 @@ const App: React.FC = () => {
 
         {/* --- HIGH-TECH INDIA MAP SILHOUETTE --- */}
         <div className={`absolute inset-0 flex items-center justify-center opacity-[0.02] transition-all duration-1000 ${isLoggedOut ? 'opacity-[0.05] scale-110' : 'opacity-[0.02] scale-100'}`}>
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-[85vw] h-[85vw] text-white fill-none stroke-current stroke-[0.1] animate-pulse-slow">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-[85vw] h-[85vw] text-white fill-none stroke-current animate-pulse-slow" strokeWidth="0.1">
              <path d="M100 20 L110 30 L125 35 L135 45 L145 60 L140 80 L145 95 L135 110 L145 130 L130 150 L115 160 L100 180 L85 160 L70 150 L55 130 L65 110 L55 95 L60 80 L55 60 L65 45 L75 35 L90 30 Z" />
              <circle cx="100" cy="100" r="45" className="opacity-10" />
              <path d="M50 100 L150 100 M100 50 L100 150" className="opacity-5" />
