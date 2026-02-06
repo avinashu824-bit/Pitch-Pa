@@ -119,7 +119,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               <span className="relative z-10 font-black text-white text-2xl tracking-[0.05em] flex items-center justify-center gap-4">
                 INITIALIZE SESSION 
                 <svg className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  <path strokeLineCap="round" strokeLineJoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </span>
             </button>
